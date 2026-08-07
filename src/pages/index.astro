@@ -1,0 +1,26 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import HeroContours from '../components/HeroContours.astro';
+---
+<PageLayout
+  title="Home"
+  description="Research Engineer specializing in AI, Computer Vision, Scientific Computing, and Cloud Native Infrastructure."
+>
+  <section class="relative overflow-hidden py-24 text-center">
+    <HeroContours />
+    <h1 class="mx-auto max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
+      Building intelligent systems—from cloud infrastructure to planetary science.
+    </h1>
+    <p class="mx-auto mt-6 max-w-2xl text-lg text-[var(--color-fg-muted)]">
+      Research Engineer specializing in AI, Computer Vision, Scientific Computing, and Cloud Native Infrastructure.
+    </p>
+    <div class="mt-8 flex justify-center gap-4">
+      <a href="/projects" class="rounded-md bg-[var(--color-accent)] px-5 py-2.5 text-white font-medium hover:opacity-90">
+        View Projects
+      </a>
+      <a href="https://github.com/afeldman" class="rounded-md border border-[var(--color-border)] px-5 py-2.5 font-medium hover:bg-[var(--color-bg-subtle)]">
+        GitHub
+      </a>
+    </div>
+  </section>
+</PageLayout>
