@@ -1,0 +1,11 @@
+---
+interface Props {
+  section: string;
+}
+const { section } = Astro.props;
+---
+<h1 class="text-3xl font-semibold">{section}</h1>
+<p class="mt-6 text-[var(--color-fg-muted)]">
+  {section} is coming soon.
+</p>
+<a href="/" class="mt-6 inline-block text-[var(--color-accent)] hover:underline">← Back to Home</a>
