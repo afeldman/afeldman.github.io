@@ -1,0 +1,10 @@
+---
+import PageLayout from '../../../layouts/PageLayout.astro';
+import ComingSoon from '../../../components/ComingSoon.astro';
+import { getI18n } from '../../../i18n/ui';
+
+const { t } = getI18n(Astro.url.pathname);
+---
+<PageLayout title={t['publications.title']} description={t['publications.description']}>
+  <ComingSoon section={t['publications.title']} description={t['publications.description']} />
+</PageLayout>

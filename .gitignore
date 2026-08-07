@@ -2,3 +2,4 @@ dist/
 node_modules/
 .astro/
 .cache/
+.DS_Store
