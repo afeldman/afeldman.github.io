@@ -1,0 +1,21 @@
+---
+import Section from '../ui/Section.astro';
+import Card from '../ui/Card.astro';
+
+const topics = [
+  { title: 'Artificial Intelligence', description: 'Building and applying ML systems to real research problems.' },
+  { title: 'Scientific Computing', description: 'Numerical methods and tooling for research-grade software.' },
+  { title: 'Cloud Native Infrastructure', description: 'Kubernetes-based platforms for reproducible research workloads.' },
+  { title: 'Planetary Science', description: 'Processing and analyzing imagery from planetary bodies.' },
+];
+---
+<Section title="Current Focus">
+  <div class="grid gap-4 sm:grid-cols-2">
+    {topics.map((topic) => (
+      <Card>
+        <h3 class="font-medium">{topic.title}</h3>
+        <p class="mt-2 text-sm text-[var(--color-fg-muted)]">{topic.description}</p>
+      </Card>
+    ))}
+  </div>
+</Section>
