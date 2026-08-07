@@ -1,0 +1,22 @@
+---
+import Card from '../ui/Card.astro';
+import type { RawRepo } from '../../lib/github';
+
+interface Props {
+  repo: RawRepo;
+  latestReleaseTag?: string | null;
+}
+
+const { repo, latestReleaseTag } = Astro.props;
+---
+<Card href={repo.html_url}>
+  <h3 class="font-medium">{repo.name}</h3>
+  {repo.description && <p class="mt-2 text-sm text-[var(--color-fg-muted)]">{repo.description}</p>}
+  <div class="mt-4 flex flex-wrap items-center gap-3 text-xs text-[var(--color-fg-muted)]">
+    {repo.language && <span>{repo.language}</span>}
+    <span>★ {repo.stargazers_count}</span>
+    {latestReleaseTag && (
+      <span class="rounded-md border border-[var(--color-border)] px-2 py-0.5">{latestReleaseTag}</span>
+    )}
+  </div>
+</Card>

@@ -2,10 +2,15 @@
 import Section from '../ui/Section.astro';
 import Card from '../ui/Card.astro';
 import { projects } from '../../data/projects';
+import { getRepo } from '../../lib/github';
+
+const enriched = await Promise.all(
+  projects.map(async (project) => ({ ...project, stats: await getRepo(project.url) })),
+);
 ---
 <Section title="Featured Projects">
   <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-    {projects.map((project) => (
+    {enriched.map((project) => (
       <Card href={project.url}>
         <h3 class="font-medium">{project.title}</h3>
         <p class="mt-2 text-sm text-[var(--color-fg-muted)]">{project.description}</p>
@@ -14,6 +19,14 @@ import { projects } from '../../data/projects';
             <li class="rounded-md border border-[var(--color-border)] px-2 py-0.5 text-xs text-[var(--color-fg-muted)]">{tag}</li>
           ))}
         </ul>
+        {project.stats && (
+          <div class="mt-4 flex items-center gap-3 text-xs text-[var(--color-fg-muted)]">
+            <span>★ {project.stats.stars}</span>
+            {project.stats.latestReleaseTag && (
+              <span class="rounded-md border border-[var(--color-border)] px-2 py-0.5">{project.stats.latestReleaseTag}</span>
+            )}
+          </div>
+        )}
       </Card>
     ))}
   </div>
