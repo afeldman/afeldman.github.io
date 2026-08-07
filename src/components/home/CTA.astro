@@ -1,15 +1,18 @@
 ---
 import Section from '../ui/Section.astro';
 import Button from '../ui/Button.astro';
+import { getI18n, localizePath } from '../../i18n/ui';
+
+const { t, locale } = getI18n(Astro.url.pathname);
 ---
 <Section>
   <div class="text-center">
-    <h2 class="text-2xl font-semibold tracking-tight">Working on something related?</h2>
+    <h2 class="text-2xl font-semibold tracking-tight">{t['section.cta.title']}</h2>
     <p class="mx-auto mt-2 max-w-xl text-[var(--color-fg-muted)]">
-      I'm open to collaboration on research software, open source, and cloud-native infrastructure projects.
+      {t['section.cta.body']}
     </p>
     <div class="mt-6">
-      <Button href="/contact" variant="primary">Get in Touch</Button>
+      <Button href={localizePath('/contact', locale)} variant="primary">{t['section.cta.button']}</Button>
     </div>
   </div>
 </Section>

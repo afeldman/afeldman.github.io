@@ -2,6 +2,7 @@
 import BaseLayout from './BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { getI18n } from '../i18n/ui';
 
 interface Props {
   title: string;
@@ -9,12 +10,11 @@ interface Props {
   ogImage?: string;
 }
 
-const DEFAULT_DESCRIPTION =
-  'Research Engineer building open-source software across AI, scientific computing, computer vision, and cloud-native infrastructure.';
-
-const { title, description = DEFAULT_DESCRIPTION, ogImage } = Astro.props;
+const { title, description, ogImage } = Astro.props;
+const { t } = getI18n(Astro.url.pathname);
+const resolvedDescription = description ?? t['hero.subtitle'];
 ---
-<BaseLayout title={title} description={description} ogImage={ogImage}>
+<BaseLayout title={title} description={resolvedDescription} ogImage={ogImage}>
   <Header />
   <main id="main-content" class="mx-auto max-w-5xl px-4 py-12">
     <slot />

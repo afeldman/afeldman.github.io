@@ -1,11 +1,15 @@
 ---
+import { getI18n, localizePath } from '../i18n/ui';
+
 interface Props {
   section: string;
+  description?: string;
 }
-const { section } = Astro.props;
+const { section, description } = Astro.props;
+const { t, locale } = getI18n(Astro.url.pathname);
 ---
 <h1 class="text-3xl font-semibold">{section}</h1>
 <p class="mt-6 text-[var(--color-fg-muted)]">
-  {section} is coming soon.
+  {description ?? `${section} — ${t['comingsoon.description']}`}
 </p>
-<a href="/" class="mt-6 inline-block text-[var(--color-accent)] hover:underline">← Back to Home</a>
+<a href={localizePath('/', locale)} class="mt-6 inline-block text-[var(--color-accent)] hover:underline">{t['comingsoon.back']}</a>

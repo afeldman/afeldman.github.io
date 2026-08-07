@@ -1,15 +1,18 @@
 ---
 import Button from '../ui/Button.astro';
+import { getI18n, localizePath } from '../../i18n/ui';
+
+const { t, locale } = getI18n(Astro.url.pathname);
 ---
 <section class="py-20 text-center">
   <h1 class="mx-auto max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
-    Building intelligent systems—from cloud infrastructure to planetary science.
+    {t['hero.title']}
   </h1>
   <p class="mx-auto mt-6 max-w-2xl text-lg text-[var(--color-fg-muted)]">
-    Research Engineer building open-source software across AI, scientific computing, computer vision, and cloud-native infrastructure.
+    {t['hero.subtitle']}
   </p>
   <div class="mt-8 flex justify-center gap-4">
-    <Button href="/projects" variant="primary">Explore Projects</Button>
-    <Button href="https://github.com/afeldman" variant="secondary">GitHub</Button>
+    <Button href={localizePath('/projects', locale)} variant="primary">{t['hero.cta.projects']}</Button>
+    <Button href="https://github.com/afeldman" variant="secondary">{t['hero.cta.github']}</Button>
   </div>
 </section>

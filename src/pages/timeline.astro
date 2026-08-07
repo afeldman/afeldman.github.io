@@ -1,11 +1,13 @@
 ---
 import PageLayout from '../layouts/PageLayout.astro';
-import { timeline } from '../data/timeline';
+import { getI18n } from '../i18n/ui';
+
+const { t, data } = getI18n(Astro.url.pathname);
 ---
-<PageLayout title="Timeline" description="A timeline of research and engineering milestones.">
-  <h1 class="text-3xl font-semibold">Timeline</h1>
+<PageLayout title={t['timeline.title']} description={t['timeline.description']}>
+  <h1 class="text-3xl font-semibold">{t['timeline.title']}</h1>
   <ol class="mt-8 space-y-8 border-l border-[var(--color-border)] pl-6">
-    {timeline.map((entry) => (
+    {data.timeline.map((entry) => (
       <li class="relative">
         <span class="absolute -left-[1.6rem] top-1 h-2 w-2 rounded-full bg-[var(--color-accent)]"></span>
         <p class="font-mono text-sm text-[var(--color-fg-muted)]">{entry.year}</p>

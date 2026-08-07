@@ -1,15 +1,18 @@
 ---
 import Section from '../ui/Section.astro';
 import Card from '../ui/Card.astro';
-import { writingPreview } from '../../data/writing';
+import { getI18n, localizePath } from '../../i18n/ui';
+
+const { t, data, locale } = getI18n(Astro.url.pathname);
+const posts = data.writing;
 ---
-<Section title="Writing" subtitle="Technical articles on AI, scientific computing, and infrastructure.">
-  {writingPreview.length === 0 ? (
-    <p class="text-[var(--color-fg-muted)]">Articles will appear here soon.</p>
+<Section title={t['section.writing.title']} subtitle={t['section.writing.subtitle']}>
+  {posts.length === 0 ? (
+    <p class="text-[var(--color-fg-muted)]">{t['section.writing.empty']}</p>
   ) : (
     <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {writingPreview.map((post) => (
-        <Card href={post.url}>
+      {posts.map((post) => (
+        <Card href={localizePath(post.url, locale)}>
           <h3 class="font-medium">{post.title}</h3>
           <p class="mt-2 text-sm text-[var(--color-fg-muted)]">{post.description}</p>
         </Card>

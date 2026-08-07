@@ -1,14 +1,15 @@
 ---
 import Section from '../ui/Section.astro';
 import Card from '../ui/Card.astro';
-import { projects } from '../../data/projects';
+import { getI18n, localizePath } from '../../i18n/ui';
 import { getRepo } from '../../lib/github';
 
+const { t, data, locale } = getI18n(Astro.url.pathname);
 const enriched = await Promise.all(
-  projects.map(async (project) => ({ ...project, stats: await getRepo(project.url) })),
+  data.projects.map(async (project) => ({ ...project, stats: await getRepo(project.url) })),
 );
 ---
-<Section title="Featured Projects">
+<Section title={t['section.featuredProjects.title']}>
   <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
     {enriched.map((project) => (
       <Card href={project.url}>
@@ -30,7 +31,7 @@ const enriched = await Promise.all(
       </Card>
     ))}
   </div>
-  <a href="/projects" class="mt-8 inline-block text-sm text-[var(--color-accent)] hover:underline">
-    View all projects →
+  <a href={localizePath('/projects', locale)} class="mt-8 inline-block text-sm text-[var(--color-accent)] hover:underline">
+    {t['section.featuredProjects.viewAll']}
   </a>
 </Section>

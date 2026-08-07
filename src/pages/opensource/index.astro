@@ -3,6 +3,9 @@ import PageLayout from '../../layouts/PageLayout.astro';
 import Section from '../../components/ui/Section.astro';
 import RepoCard from '../../components/opensource/RepoCard.astro';
 import { getUserRepos, getLatestRelease, type RawRepo } from '../../lib/github';
+import { getI18n } from '../../i18n/ui';
+
+const { t } = getI18n(Astro.url.pathname);
 
 const GITHUB_USER = 'afeldman';
 
@@ -25,29 +28,29 @@ const releases = new Map(releaseEntries);
 
 const totalStars = repos.reduce((sum, repo) => sum + repo.stargazers_count, 0);
 ---
-<PageLayout title="Open Source" description="Recent and featured open-source repositories, statistics, and latest releases.">
-  <h1 class="text-3xl font-semibold">Open Source</h1>
+<PageLayout title={t['opensource.title']} description={t['opensource.description']}>
+  <h1 class="text-3xl font-semibold">{t['opensource.title']}</h1>
 
   {rawRepos === null && (
-    <p class="mt-6 text-[var(--color-fg-muted)]">GitHub data is temporarily unavailable. Check back later.</p>
+    <p class="mt-6 text-[var(--color-fg-muted)]">{t['opensource.unavailable']}</p>
   )}
 
   {rawRepos !== null && (
     <>
-      <Section title="Statistics">
+      <Section title={t['opensource.statistics.title']}>
         <dl class="grid grid-cols-2 gap-4 sm:max-w-md">
           <div class="rounded-lg border border-[var(--color-border)] p-6">
-            <dt class="text-sm text-[var(--color-fg-muted)]">Public repositories</dt>
+            <dt class="text-sm text-[var(--color-fg-muted)]">{t['opensource.statistics.repos']}</dt>
             <dd class="mt-1 text-2xl font-semibold">{repos.length}</dd>
           </div>
           <div class="rounded-lg border border-[var(--color-border)] p-6">
-            <dt class="text-sm text-[var(--color-fg-muted)]">Total stars</dt>
+            <dt class="text-sm text-[var(--color-fg-muted)]">{t['opensource.statistics.stars']}</dt>
             <dd class="mt-1 text-2xl font-semibold">{totalStars}</dd>
           </div>
         </dl>
       </Section>
 
-      <Section title="Featured repositories" subtitle="Sorted by stars.">
+      <Section title={t['opensource.featured.title']} subtitle={t['opensource.featured.subtitle']}>
         <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {featured.map((repo) => (
             <RepoCard repo={repo} latestReleaseTag={releases.get(repo.full_name) ?? null} />
@@ -55,7 +58,7 @@ const totalStars = repos.reduce((sum, repo) => sum + repo.stargazers_count, 0);
         </div>
       </Section>
 
-      <Section title="Recent repositories" subtitle="Sorted by last update.">
+      <Section title={t['opensource.recent.title']} subtitle={t['opensource.recent.subtitle']}>
         <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {recent.map((repo) => (
             <RepoCard repo={repo} latestReleaseTag={releases.get(repo.full_name) ?? null} />

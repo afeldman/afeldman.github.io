@@ -1,11 +1,13 @@
 ---
 import Nav from './Nav.astro';
 import ThemeToggle from './ThemeToggle.astro';
+import LanguageSwitch from './LanguageSwitch.astro';
 ---
 <header class="border-b border-[var(--color-border)]">
-  <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-4">
+  <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-y-3 px-4 py-4">
     <a href="/" class="font-mono text-lg font-semibold">Dr. Anton Feldmann</a>
-    <div class="flex items-center gap-6">
+    <div class="flex items-center gap-4">
+      <LanguageSwitch />
       <Nav />
       <ThemeToggle />
     </div>

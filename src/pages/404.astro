@@ -1,8 +1,11 @@
 ---
 import PageLayout from '../layouts/PageLayout.astro';
+import { getI18n, localizePath } from '../i18n/ui';
+
+const { t, locale } = getI18n(Astro.url.pathname);
 ---
-<PageLayout title="Page Not Found" description="The page you're looking for doesn't exist.">
+<PageLayout title={t['error.title']} description={t['error.description']}>
   <h1 class="text-3xl font-semibold">404</h1>
-  <p class="mt-6 text-[var(--color-fg-muted)]">Page not found.</p>
-  <a href="/" class="mt-6 inline-block text-[var(--color-accent)] hover:underline">← Back to Home</a>
+  <p class="mt-6 text-[var(--color-fg-muted)]">{t['error.description']}</p>
+  <a href={localizePath('/', locale)} class="mt-6 inline-block text-[var(--color-accent)] hover:underline">{t['error.back']}</a>
 </PageLayout>

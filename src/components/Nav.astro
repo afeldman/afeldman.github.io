@@ -1,27 +1,36 @@
 ---
-const links = [
-  { href: '/', label: 'Home' },
-  { href: '/projects', label: 'Projects' },
-  { href: '/publications', label: 'Publications' },
-  { href: '/blog', label: 'Blog' },
-  { href: '/opensource', label: 'Open Source' },
-  { href: '/about', label: 'About' },
-  { href: '/contact', label: 'Contact' },
+import { getI18n, localizePath } from '../i18n/ui';
+
+const { t, locale } = getI18n(Astro.url.pathname);
+
+const links: { href: string; label: string }[] = [
+  { href: '/', label: t['nav.home'] },
+  { href: '/projects', label: t['nav.projects'] },
+  { href: '/publications', label: t['nav.publications'] },
+  { href: '/blog', label: t['nav.blog'] },
+  { href: '/opensource', label: t['nav.opensource'] },
+  { href: '/about', label: t['nav.about'] },
+  { href: '/contact', label: t['nav.contact'] },
 ];
-const current = Astro.url.pathname;
+
+const currentPath = Astro.url.pathname;
+function isActive(href: string): boolean {
+  const target = localizePath(href, locale);
+  if (target === '/') return currentPath === '/';
+  return currentPath === target || currentPath.startsWith(target + '/');
+}
 ---
-<nav aria-label="Main navigation">
-  <ul class="flex flex-wrap gap-6 text-sm font-medium">
-    {links.map((link) => (
-      <li>
-        <a
-          href={link.href}
-          class="text-[var(--color-fg-muted)] hover:text-[var(--color-fg)] transition-colors"
-          aria-current={current === link.href ? 'page' : undefined}
-        >
-          {link.label}
-        </a>
-      </li>
-    ))}
-  </ul>
+<nav aria-label="Main navigation" class="order-3 flex w-full flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-medium md:order-none md:w-auto md:justify-end">
+  {links.map((link) => (
+    <a
+      href={localizePath(link.href, locale)}
+      class:list={[
+        'transition-colors',
+        isActive(link.href) ? 'text-[var(--color-fg)] font-semibold' : 'text-[var(--color-fg-muted)] hover:text-[var(--color-fg)]',
+      ]}
+      aria-current={isActive(link.href) ? 'page' : undefined}
+    >
+      {link.label}
+    </a>
+  ))}
 </nav>

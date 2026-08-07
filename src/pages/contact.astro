@@ -1,9 +1,12 @@
 ---
 import PageLayout from '../layouts/PageLayout.astro';
 import { socialLinks } from '../data/social';
+import { getI18n } from '../i18n/ui';
+
+const { t } = getI18n(Astro.url.pathname);
 ---
-<PageLayout title="Contact" description="Ways to reach Dr. Anton Feldmann.">
-  <h1 class="text-3xl font-semibold">Contact</h1>
+<PageLayout title={t['contact.title']} description={t['contact.description']}>
+  <h1 class="text-3xl font-semibold">{t['contact.title']}</h1>
   <ul class="mt-8 space-y-3">
     {socialLinks.map((link) => (
       <li>

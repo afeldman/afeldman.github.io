@@ -1,11 +1,16 @@
+---
+import { getI18n } from '../i18n/ui';
+
+const { t } = getI18n(Astro.url.pathname);
+---
 <button
   id="theme-toggle"
   type="button"
-  aria-label="Toggle dark mode"
+  aria-label={t['theme.toggle']}
   class="rounded-md border border-[var(--color-border)] px-2 py-1 text-sm"
 >
-  <span class="dark:hidden">Dark</span>
-  <span class="hidden dark:inline">Light</span>
+  <span class="dark:hidden">{t['theme.dark']}</span>
+  <span class="hidden dark:inline">{t['theme.light']}</span>
 </button>
 
 <script is:inline>

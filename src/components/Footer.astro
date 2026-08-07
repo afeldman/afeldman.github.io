@@ -1,14 +1,17 @@
 ---
+import { getI18n } from '../i18n/ui';
+
 const year = new Date().getFullYear();
+const { t } = getI18n(Astro.url.pathname);
 ---
 <footer class="border-t border-[var(--color-border)] py-6 text-sm text-[var(--color-fg-muted)]">
   <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2 px-4">
-    <p>&copy; {year} Dr. Anton Feldmann</p>
+    <p>&copy; {year} {t['footer.accolade']}</p>
     <div class="flex gap-4">
-      <a href="https://github.com/afeldman" class="hover:text-[var(--color-fg)]">GitHub</a>
-      <a href="/blog/rss.xml" class="hover:text-[var(--color-fg)]">RSS</a>
-      <a href="https://opensource.org/licenses/MIT" class="hover:text-[var(--color-fg)]">MIT License</a>
-      <span>Built with Astro</span>
+      <a href="https://github.com/afeldman" class="hover:text-[var(--color-fg)]">{t['footer.github']}</a>
+      <a href="/blog/rss.xml" class="hover:text-[var(--color-fg)]">{t['footer.rss']}</a>
+      <a href="https://opensource.org/licenses/MIT" class="hover:text-[var(--color-fg)]">{t['footer.license']}</a>
+      <span>{t['footer.builtWith']}</span>
     </div>
   </div>
 </footer>

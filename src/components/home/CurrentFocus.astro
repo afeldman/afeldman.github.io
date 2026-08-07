@@ -1,15 +1,12 @@
 ---
 import Section from '../ui/Section.astro';
 import Card from '../ui/Card.astro';
+import { getI18n } from '../../i18n/ui';
 
-const topics = [
-  { title: 'Artificial Intelligence', description: 'Building and applying ML systems to real research problems.' },
-  { title: 'Scientific Computing', description: 'Numerical methods and tooling for research-grade software.' },
-  { title: 'Cloud Native Infrastructure', description: 'Kubernetes-based platforms for reproducible research workloads.' },
-  { title: 'Planetary Science', description: 'Processing and analyzing imagery from planetary bodies.' },
-];
+const { t } = getI18n(Astro.url.pathname);
+const topics = t['section.currentFocus.topics'];
 ---
-<Section title="Current Focus">
+<Section title={t['section.currentFocus.title']}>
   <div class="grid gap-4 sm:grid-cols-2">
     {topics.map((topic) => (
       <Card>

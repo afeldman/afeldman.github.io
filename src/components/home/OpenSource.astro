@@ -2,14 +2,14 @@
 import Section from '../ui/Section.astro';
 import Button from '../ui/Button.astro';
 import { socialLinks } from '../../data/social';
+import { getI18n } from '../../i18n/ui';
 
+const { t } = getI18n(Astro.url.pathname);
 const github = socialLinks.find((link) => link.label === 'GitHub')!;
 ---
-<Section title="Open Source">
+<Section title={t['section.opensource.title']}>
   <p class="max-w-2xl text-[var(--color-fg-muted)]">
-    Open source is how research software becomes reproducible and useful beyond a single
-    project. I build and maintain tools in the open, and contribute back to the projects
-    this work depends on.
+    {t['section.opensource.body']}
   </p>
   <div class="mt-6">
     <Button href={github.href} variant="secondary">{github.label}</Button>
