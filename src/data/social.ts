@@ -5,9 +5,10 @@ export interface SocialLink {
 
 export const socialLinks: SocialLink[] = [
   { label: 'GitHub', href: 'https://github.com/afeldman' },
-  { label: 'LinkedIn', href: 'https://linkedin.com/in/REPLACE_ME' },
-  { label: 'Google Scholar', href: 'https://scholar.google.com/citations?user=REPLACE_ME' },
-  { label: 'ORCID', href: 'https://orcid.org/REPLACE_ME' },
-  { label: 'Email', href: 'mailto:REPLACE_ME@example.com' },
+  { label: 'LinkedIn', href: 'https://de.linkedin.com/in/dr-anton-feldmann-649788145' },
+  { label: 'Google Scholar', href: 'https://scholar.google.com/citations?user=-gyFFh0AAAAJ&hl=en' },
+  { label: 'ORCID', href: 'https://orcid.org/0009-0007-8809-6260' },
+  { label: 'Email', href: 'mailto:anton.feldmann@gmail.com' },
+  { label: 'Email (University)', href: 'mailto:anton.feldmann@tu-dortmund.de' },
   { label: 'RSS', href: '/blog/rss.xml' },
 ];

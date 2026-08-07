@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { socialLinks } from '../data/social';
 
 interface Props {
   title: string;
@@ -10,6 +11,7 @@ interface Props {
 const { title, description, ogImage = '/og-image.png' } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const ogImageURL = new URL(ogImage, Astro.site);
+const sameAs = socialLinks.filter((l) => !l.href.startsWith('mailto:') && l.label !== 'RSS').map((l) => l.href);
 ---
 <!doctype html>
 <html lang="en">
@@ -18,7 +20,7 @@ const ogImageURL = new URL(ogImage, Astro.site);
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="canonical" href={canonicalURL} />
-  <title>{title} · Anton Feldmann</title>
+  <title>{title} · Dr. Anton Feldmann</title>
   <meta name="description" content={description} />
 
   <meta property="og:type" content="website" />
@@ -35,10 +37,11 @@ const ogImageURL = new URL(ogImage, Astro.site);
   <script type="application/ld+json" is:inline set:html={JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'Person',
-    name: 'Anton Feldmann',
+    name: 'Dr. Anton Feldmann',
     url: Astro.site?.toString(),
     jobTitle: 'Research Engineer',
-    sameAs: [],
+    email: 'anton.feldmann@gmail.com',
+    sameAs,
   })} />
 
   <script is:inline>
