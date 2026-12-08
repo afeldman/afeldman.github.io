@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">HonigCampus Einfarbiges Signet</title>
+  <path d="M256 48 L426 146 L426 342 L256 440 L86 342 L86 146 Z"
+        fill="none" stroke="#2E4A38" stroke-width="20" stroke-linejoin="round"/>
+  <text x="256" y="264" text-anchor="middle" font-family="Georgia, serif"
+        font-size="208" font-weight="600" fill="#2E4A38">H</text>
+  <path d="M153 315 Q204 293 256 324 Q308 293 359 315
+           L372 352 Q314 333 256 363 Q198 333 140 352 Z"
+        fill="none" stroke="#2E4A38" stroke-width="12" stroke-linejoin="round"/>
+  <path d="M256 324 L256 362" fill="none" stroke="#2E4A38" stroke-width="10" stroke-linecap="round"/>
+  <path d="M256 375 C244 393 233 406 233 419 C233 434 243 444 256 444
+           C269 444 279 434 279 419 C279 406 268 393 256 375 Z"
+        fill="#2E4A38"/>
+</svg>

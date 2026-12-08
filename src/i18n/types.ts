@@ -6,6 +6,7 @@ export interface UIDictionary {
   'nav.publications': string;
   'nav.blog': string;
   'nav.opensource': string;
+  'nav.campus': string;
   'nav.about': string;
   'nav.contact': string;
   'nav.skip': string;
@@ -66,6 +67,15 @@ export interface UIDictionary {
   'technologies.description': string;
   'timeline.title': string;
   'timeline.description': string;
+  'campus.title': string;
+  'campus.description': string;
+  'campus.status.live': string;
+  'campus.status.wip': string;
+  'campus.status.planned': string;
+  'campus.visit': string;
+  'campus.repo': string;
+  'campus.license.code': string;
+  'campus.license.content': string;
   'error.title': string;
   'error.description': string;
   'error.back': string;

@@ -1,0 +1,47 @@
+---
+import Card from '../ui/Card.astro';
+import { getI18n } from '../../i18n/ui';
+import type { CampusProject } from '../../data/en/campus';
+
+interface Props {
+  project: CampusProject;
+}
+
+const { project } = Astro.props;
+const { t } = getI18n(Astro.url.pathname);
+const statusLabel = t[`campus.status.${project.status}`];
+const muted = 'text-[var(--color-fg-muted)]';
+---
+<Card>
+  <div class="flex items-start gap-4">
+    {project.logo && <img src={project.logo} width="40" height="40" alt="" class="size-10 shrink-0" />}
+    <div class="min-w-0 flex-1">
+      <div class="flex flex-wrap items-center gap-3">
+        <span class="inline-block size-2.5 shrink-0 rounded-full" style={{ backgroundColor: project.color }} aria-hidden="true"></span>
+        <h2 class="text-lg font-semibold">{project.name}</h2>
+        <span
+          class:list={['rounded-md border border-[var(--color-border)] px-2 py-0.5 text-xs font-medium', project.status === 'live' ? '' : muted]}
+          style={project.accent ? { color: project.accent } : undefined}
+        >
+          {statusLabel}
+        </span>
+      </div>
+      {project.statusNote && <p class:list={['mt-1 text-xs', muted]}>{project.statusNote}</p>}
+    </div>
+  </div>
+  <p class="mt-4 text-sm">{project.description}</p>
+  {project.license && (
+    <p class:list={['mt-4 text-xs', muted]}>
+      {t['campus.license.code']}: {project.license.code}
+      {project.license.content && <> · {t['campus.license.content']}: {project.license.content}</>}
+    </p>
+  )}
+  <div class="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium">
+    {project.url && (
+      <a href={project.url} rel="noopener" class="transition-colors hover:text-[var(--color-accent)]">{t['campus.visit']} →</a>
+    )}
+    {project.repoPublished && project.repo && (
+      <a href={project.repo} rel="noopener" class:list={[muted, 'transition-colors hover:text-[var(--color-fg)]']}>{t['campus.repo']}</a>
+    )}
+  </div>
+</Card>

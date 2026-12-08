@@ -8,11 +8,13 @@ import { projects as enProjects } from '../data/en/projects';
 import { writingPreview as enWriting } from '../data/en/writing';
 import { technologies as enTechnologies } from '../data/en/technologies';
 import { timeline as enTimeline } from '../data/en/timeline';
+import { campus as enCampus } from '../data/en/campus';
 
 import { projects as deProjects } from '../data/de/projects';
 import { writingPreview as deWriting } from '../data/de/writing';
 import { technologies as deTechnologies } from '../data/de/technologies';
 import { timeline as deTimeline } from '../data/de/timeline';
+import { campus as deCampus } from '../data/de/campus';
 
 export const dataByLocale: Record<
   Locale,
@@ -21,8 +23,9 @@ export const dataByLocale: Record<
     writing: typeof enWriting;
     technologies: typeof enTechnologies;
     timeline: typeof enTimeline;
+    campus: typeof enCampus;
   }
 > = {
-  en: { projects: enProjects, writing: enWriting, technologies: enTechnologies, timeline: enTimeline },
-  de: { projects: deProjects, writing: deWriting, technologies: deTechnologies, timeline: deTimeline },
+  en: { projects: enProjects, writing: enWriting, technologies: enTechnologies, timeline: enTimeline, campus: enCampus },
+  de: { projects: deProjects, writing: deWriting, technologies: deTechnologies, timeline: deTimeline, campus: deCampus },
 };

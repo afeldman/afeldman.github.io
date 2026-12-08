@@ -1,0 +1,16 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import CampusCard from '../../components/campus/CampusCard.astro';
+import { getI18n } from '../../i18n/ui';
+
+const { t, data } = getI18n(Astro.url.pathname);
+---
+<PageLayout title={t['campus.title']} description={t['campus.description']}>
+  <h1 class="text-3xl font-semibold">{t['campus.title']}</h1>
+  <p class="mt-4 text-[var(--color-fg-muted)]">{t['campus.description']}</p>
+  <div class="mt-8 grid gap-6 sm:grid-cols-2">
+    {data.campus.map((project) => (
+      <CampusCard project={project} />
+    ))}
+  </div>
+</PageLayout>

@@ -1,0 +1,77 @@
+import type { CampusProject } from '../en/campus';
+
+export const campus: CampusProject[] = [
+  {
+    slug: 'imkercampus',
+    name: 'ImkerCampus',
+    description:
+      'Freies Lern- und Infoportal rund um Biene, Imkerei und Honig – für Neugierige, angehende Imker und Schulklassen. Fünf Themen mit Kapiteln, Selbsttests und Unterrichtsmaterial.',
+    url: 'https://afeldman.github.io/imkercampus/',
+    status: 'wip',
+    statusNote: 'Texte sind KI-Entwürfe, fachliche Prüfung offen.',
+    color: '#2E4A38',
+    accent: '#8F5400',
+    license: { code: 'MIT', content: 'CC BY-SA 4.0' },
+    repo: 'https://github.com/afeldman/imkercampus',
+    repoPublished: true,
+    logo: '/campus/imkercampus.svg',
+  },
+  {
+    slug: 'honigcampus',
+    name: 'HonigCampus',
+    description:
+      'Lernplattform zur Vorbereitung auf die Wissensüberprüfung für Honigsachverständige (LWK NRW). Jede Frage mit Erklärung und Quelle – verstehen statt ankreuzen.',
+    status: 'wip',
+    statusNote: 'Testphase.',
+    color: '#2E4A38',
+    accent: '#8F5400',
+    repoPublished: false,
+    logo: '/campus/honigcampus.svg',
+  },
+  {
+    slug: 'saeurerechner',
+    name: 'Säurerechner',
+    description:
+      'Rechenhilfe für das Mischen von Säurelösungen in der Imkerei – künftig direkt im Browser.',
+    status: 'planned',
+    statusNote: 'Heute Go-Kommandozeilentool, Web-App folgt.',
+    color: '#2E4A38',
+    accent: '#8F5400',
+    license: { code: 'MIT' },
+    repo: 'https://github.com/afeldman/acid_interblend',
+    repoPublished: true,
+    logo: '/campus/hexagon.svg',
+  },
+  {
+    slug: 'honigmanager',
+    name: 'Honigmanager',
+    description:
+      'Verwaltung für Imkerinnen und Imker: Völker, Standorte, Durchsichten, Lager und Rückverfolgung, mit eigenem Bereich für Bienen- und Honigsachverständige. Benachrichtigungen per ntfy.',
+    status: 'planned',
+    statusNote: 'Umbau auf Supabase.',
+    color: '#2E4A38',
+    accent: '#8F5400',
+    repoPublished: false,
+    logo: '/campus/hexagon.svg',
+  },
+  {
+    slug: 'wiesencampus',
+    name: 'WiesenCampus',
+    description: 'Lernplattform für Wiesen- und Weide-Sachverständige.',
+    status: 'planned',
+    color: '#2E4A38',
+    accent: '#8F5400',
+    repoPublished: false,
+    logo: '/campus/hexagon.svg',
+  },
+  {
+    slug: 'bienencampus',
+    name: 'BienenCampus',
+    description: 'Lernplattform für Bienensachverständige.',
+    status: 'planned',
+    color: '#2E4A38',
+    accent: '#8F5400',
+    repoPublished: false,
+    logo: '/campus/hexagon.svg',
+  },
+];
