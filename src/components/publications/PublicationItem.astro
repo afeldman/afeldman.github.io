@@ -1,0 +1,56 @@
+---
+import { getI18n } from '../../i18n/ui';
+import type { Publication } from '../../data/publications';
+
+interface Props {
+  pub: Publication;
+}
+
+const ME = 'Anton Feldmann';
+const { pub } = Astro.props;
+const { t, locale } = getI18n(Astro.url.pathname);
+const muted = 'text-[var(--color-fg-muted)]';
+const linkClass = 'transition-colors hover:text-[var(--color-fg)]';
+const showRecord = pub.url !== pub.pdf;
+const showLang = pub.lang !== locale;
+---
+<li>
+  <a href={pub.url} rel="noopener" class="font-semibold transition-colors hover:text-[var(--color-accent)]">{pub.title}</a>
+  <p class="mt-1 text-sm">
+    {pub.authors.map((author, i) => {
+      const link = pub.authorLinks?.[author];
+      return (
+        <>
+          {i > 0 && ', '}
+          {link ? (
+            <a href={link} rel="noopener" class="underline-offset-2 hover:underline">
+              {author === ME ? <strong>{author}</strong> : author}
+            </a>
+          ) : author === ME ? (
+            <strong>{author}</strong>
+          ) : (
+            author
+          )}
+        </>
+      );
+    })}
+  </p>
+  <p class:list={['mt-1 text-xs', muted]}>
+    {t[`publications.type.${pub.type}`]} · {pub.venue} · {pub.year}
+    {showLang && <> · {t[`publications.lang.${pub.lang}`]}</>}
+  </p>
+  {pub.note && <p class:list={['mt-1 text-xs', muted]}>{pub.note}</p>}
+  {(showRecord || pub.pdf || pub.doi) && (
+    <div class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs font-medium">
+      {showRecord && (
+        <a href={pub.url} rel="noopener" class:list={[muted, linkClass]}>{t['publications.record']}</a>
+      )}
+      {pub.pdf && (
+        <a href={pub.pdf} rel="noopener" class:list={[muted, linkClass]}>{t['publications.pdf']}</a>
+      )}
+      {pub.doi && (
+        <a href={`https://doi.org/${pub.doi}`} rel="noopener" class:list={[muted, linkClass]}>DOI</a>
+      )}
+    </div>
+  )}
+</li>

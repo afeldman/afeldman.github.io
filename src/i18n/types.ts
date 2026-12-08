@@ -51,6 +51,16 @@ export interface UIDictionary {
   'projects.description': string;
   'publications.title': string;
   'publications.description': string;
+  'publications.type.thesis': string;
+  'publications.type.conference': string;
+  'publications.type.workshop': string;
+  'publications.type.seminar': string;
+  'publications.section.main': string;
+  'publications.section.other': string;
+  'publications.pdf': string;
+  'publications.record': string;
+  'publications.lang.de': string;
+  'publications.lang.en': string;
   'blog.title': string;
   'blog.description': string;
   'opensource.title': string;

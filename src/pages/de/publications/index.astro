@@ -1,10 +1,27 @@
 ---
 import PageLayout from '../../../layouts/PageLayout.astro';
-import ComingSoon from '../../../components/ComingSoon.astro';
+import PublicationItem from '../../../components/publications/PublicationItem.astro';
 import { getI18n } from '../../../i18n/ui';
 
-const { t } = getI18n(Astro.url.pathname);
+const { t, data } = getI18n(Astro.url.pathname);
+const main = data.publications.filter((p) => p.type !== 'seminar');
+const other = data.publications.filter((p) => p.type === 'seminar');
 ---
 <PageLayout title={t['publications.title']} description={t['publications.description']}>
-  <ComingSoon section={t['publications.title']} description={t['publications.description']} />
+  <h1 class="text-3xl font-semibold">{t['publications.title']}</h1>
+  <p class="mt-4 text-[var(--color-fg-muted)]">{t['publications.description']}</p>
+  <section class="mt-10">
+    <h2 class="font-mono text-sm uppercase tracking-wide text-[var(--color-fg-muted)]">{t['publications.section.main']}</h2>
+    <ol class="mt-6 space-y-8">
+      {main.map((pub) => <PublicationItem pub={pub} />)}
+    </ol>
+  </section>
+  {other.length > 0 && (
+    <section class="mt-12">
+      <h2 class="font-mono text-sm uppercase tracking-wide text-[var(--color-fg-muted)]">{t['publications.section.other']}</h2>
+      <ol class="mt-6 space-y-8">
+        {other.map((pub) => <PublicationItem pub={pub} />)}
+      </ol>
+    </section>
+  )}
 </PageLayout>
