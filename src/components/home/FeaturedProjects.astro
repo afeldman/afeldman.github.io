@@ -6,7 +6,10 @@ import { getRepo } from '../../lib/github';
 
 const { t, data, locale } = getI18n(Astro.url.pathname);
 const enriched = await Promise.all(
-  data.projects.map(async (project) => ({ ...project, stats: await getRepo(project.url) })),
+  data.projects.map(async (project) => ({
+    ...project,
+    stats: project.url ? await getRepo(project.url) : null,
+  })),
 );
 ---
 <Section title={t['section.featuredProjects.title']}>
